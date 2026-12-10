@@ -5,7 +5,7 @@ export default function FlatCard({ listing }: { listing: Listing }) {
   return (
     <div className="photo">
       <Image
-        src={listing.image}
+        src={listing.photo}
         alt={listing.title}
         fill
         sizes="(max-width: 600px) 100vw, 33vw"
