@@ -1,31 +1,37 @@
 "use client";
+
 import { useState } from "react";
-import FlatCard from "@/components/FlatCard";
-import { Listing } from "@/lib/listings";
+import type { Listing } from "@/lib/listings";
+import FlatCard from "./FlatCard";
 
-type Props = {
-  listings: Listing[];
-};
-
-export default function SearchList({ listings }: Props) {
+export default function SearchList({ listings }: { listings: Listing[] }) {
   const [query, setQuery] = useState("");
 
-  // TODO (Task 2b): keep only the listings whose area matches the search text.
-  const visible = listings;
+  const normalized = query.trim().toLowerCase();
+  const visible = normalized
+    ? listings.filter((item) => item.area.toLowerCase().includes(normalized))
+    : listings;
 
   return (
     <div>
+      {/* 2a: Controlled search input */}
       <input
-        className="search"
-        placeholder="Search by area"
+        type="text"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Search by area..."
       />
-      {/* TODO (Task 2a): connect the input to the query state. */}
-      {/* TODO (Task 2c): show No flats found when nothing matches. */}
-      <div className="grid">
-        {visible.map((l) => (
-          <FlatCard key={l.id} listing={l} />
-        ))}
-      </div>
+
+      {/* 2b & 2c: Filtered grid or empty fallback */}
+      {visible.length === 0 ? (
+        <p className="empty">No flats found</p>
+      ) : (
+        <div className="grid">
+          {visible.map((flat) => (
+            <FlatCard key={flat.id} listing={flat} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

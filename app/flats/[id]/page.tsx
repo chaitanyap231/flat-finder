@@ -17,3 +17,4 @@ export default function FlatPage({ params }: { params: { id: string } }) {
     </div>
   );
 }
+

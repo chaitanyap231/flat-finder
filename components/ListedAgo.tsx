@@ -1,14 +1,17 @@
 "use client";
-import { useState } from "react";
 
-type Props = {
-  start: number;
-};
+import { useEffect, useState } from "react";
 
-export default function ListedAgo({ start }: Props) {
-  const [minutes, setMinutes] = useState(start);
+export default function ListedAgo({ minutes: initialMinutes }: { minutes: number }) {
+  const [minutes, setMinutes] = useState(initialMinutes);
 
-  // TODO (Task 3): add 1 to minutes every 60 seconds, and stop the timer when the card is removed.
+  useEffect(() => {
+    const intervalId = setInterval(() => {
+      setMinutes((m) => m + 1);
+    }, 60000);
 
-  return <p className="ago">Listed {minutes} min ago</p>;
+    return () => clearInterval(intervalId);
+  }, []);
+
+  return <span>Listed {minutes} min ago</span>;
 }
